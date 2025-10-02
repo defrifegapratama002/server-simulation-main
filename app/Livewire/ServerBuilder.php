@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Illuminate\Support\Facades\App;
+
 use Livewire\Attributes\On; // <-- PENTING: Tambahkan ini
 
 class ServerBuilder extends Component
@@ -14,6 +15,7 @@ class ServerBuilder extends Component
         'motherboard' => ['model' => \App\Models\Motherboard::class, 'label' => 'Motherboard', 'depends_on' => 'cpu'],
         'ram' => ['model' => \App\Models\Ram::class, 'label' => 'RAM', 'depends_on' => 'motherboard'],
         'storage' => ['model' => \App\Models\Storage::class, 'label' => 'Storage', 'depends_on' => 'motherboard'],
+        'nic' => ['model' => \App\Models\Nic::class, 'label' => 'Network card (NIC)', 'depends_on' => 'motherboard'],
     ];
 
     // Menyimpan semua pilihan komponen (key => id)
@@ -166,6 +168,6 @@ class ServerBuilder extends Component
     
     public function render()
     {
-        return view('livewire.server-builder')->layout('components.layouts.app');
+        return view('livewire.server-builder');
     }
 }
